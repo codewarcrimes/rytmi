@@ -1,0 +1,36 @@
+services:
+  rytmi:
+    build:
+      context: .
+      args:
+        VITE_BASE_PATH: /rytmi/
+    ports:
+      - "3000:3000"
+    volumes:
+      - rytmi-data:/data
+    environment:
+      PORT: "3000"
+      MANAGER_PIN: "${MANAGER_PIN}"
+      DB_PATH: /data/rytmi.db
+      BASE_PATH: rytmi
+    restart: unless-stopped
+
+  friends:
+    build:
+      context: .
+      args:
+        VITE_BASE_PATH: /friends/
+    ports:
+      - "3001:3000"
+    volumes:
+      - friends-data:/data
+    environment:
+      PORT: "3000"
+      MANAGER_PIN: "${MANAGER_PIN}"
+      DB_PATH: /data/friends.db
+      BASE_PATH: friends
+    restart: unless-stopped
+
+volumes:
+  rytmi-data:
+  friends-data:
